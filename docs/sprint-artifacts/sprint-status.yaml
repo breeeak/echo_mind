@@ -1,0 +1,92 @@
+# generated: 2025-12-10
+# project: EchoMind
+# project_key: EM
+# tracking_system: file-system
+# story_location: D:/2_projects/1_cursor/EchoMindv3/docs/sprint-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - drafted: Story file created in stories folder
+#   - ready-for-dev: Draft approved and story context created
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - completed: Retrospective has been done
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically drafts next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2025-12-10
+project: EchoMind
+project_key: EM
+tracking_system: file-system
+story_location: D:/2_projects/1_cursor/EchoMindv3/docs/sprint-artifacts
+
+development_status:
+  # Epic 1: 访问与权限基础
+  epic-1: in-progress
+  1-1-initialize-project-starter: review
+  1-2-account-login-otp: done
+  1-3-session-keepalive-logout: review
+  1-4-mic-permission-onboarding: backlog
+  1-5-notification-permission-fallback: backlog
+  epic-1-retrospective: optional
+
+  # Epic 2: 卡片与学习池管理
+  epic-2: backlog
+  2-1-cardset-card-crud: backlog
+  2-2-add-to-today-pool: backlog
+  2-3-today-counters-and-view: backlog
+  epic-2-retrospective: optional
+
+  # Epic 3: 学习与录音复习流
+  epic-3: backlog
+  3-1-learning-mode-navigation: backlog
+  3-2-review-recording-and-i-cant: backlog
+  3-3-scoring-async-fallback: backlog
+  3-4-state-consistency: backlog
+  epic-3-retrospective: optional
+
+  # Epic 4: AI 判分与 SRS 调度
+  epic-4: backlog
+  4-1-scoring-with-highlights: backlog
+  4-2-pendingscore-resume: backlog
+  4-3-srs-scheduling: backlog
+  4-4-low-confidence-revisit: backlog
+  epic-4-retrospective: optional
+
+  # Epic 5: 额度、付费意向与提醒
+  epic-5: backlog
+  5-1-quota-precheck-blocking: backlog
+  5-2-quota-exhausted-downgrade: backlog
+  5-3-quota-telemetry-manual-pass: backlog
+  5-4-reminder-and-quiet-hours: backlog
+  epic-5-retrospective: optional
+
+  # Epic 6: 跨端一致与洞察
+  epic-6: backlog
+  6-1-multi-device-consistency: backlog
+  6-2-dashboard-quick-entry: backlog
+  6-3-review-summary-and-advice: backlog
+  epic-6-retrospective: optional
+
+
+

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoMind - UX Design Directions</title>
+  <style>
+    :root {
+      --primary: #2f80ed;
+      --primary-dark: #2b6ccb;
+      --success: #12b76a;
+      --success-dark: #27c080;
+      --warning: #f79009;
+      --warning-dark: #ffb547;
+      --error: #f04438;
+      --error-dark: #ff6b6b;
+      --bg: #f6f8fb;
+      --bg-dark: #0f172a;
+      --card: #ffffff;
+      --card-dark: #111827;
+      --text: #0b1220;
+      --text-muted: #42526b;
+      --text-dark: #e5e7eb;
+      --text-dark-muted: #9ca3af;
+      --border: #e5e7eb;
+      --border-dark: #1f2937;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "SF Pro Display", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f6f8fb 100%);
+      color: var(--text);
+      padding: 32px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 420px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #e0e7ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.secondary { background: #e5e7eb; color: #111827; }
+    .btn.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .wave {
+      height: 140px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(47,128,237,0.12), rgba(18,183,106,0.14));
+      position: relative;
+      overflow: hidden;
+    }
+    .wave::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      background: radial-gradient(circle at 30% 40%, rgba(47,128,237,0.25), transparent 40%),
+                  radial-gradient(circle at 70% 60%, rgba(18,183,106,0.25), transparent 38%);
+      filter: blur(4px);
+    }
+    .list { display: grid; gap: 8px; }
+    .item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 68%;
+    }
+    .section-title { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: #6b7280; }
+    .stack { display: flex; flex-direction: column; gap: 6px; }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(240,68,56,0.08);
+      color: #b42318;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .direction-name { font-weight: 700; font-size: 18px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>EchoMind - Design Direction Mockups</h1>
+  <p class="muted">6 个方向（A-F），围绕“说完就走”闭环、波形反馈、Diff 高亮、Streak 动机与多端一致性。</p>
+  <div class="grid">
+    <div class="card">
+      <span class="pill">A · Calm Clarity</span>
+      <div class="direction-name">轻量留白 + 柔和主色</div>
+      <p class="muted">主按钮浅蓝，柔和波形；重点突出录音 CTA，信息层级清晰。</p>
+      <div class="wave"></div>
+      <div class="row">
+        <button class="btn primary">开始录音</button>
+        <button class="btn secondary">我不会</button>
+        <button class="btn ghost">已学会</button>
+      </div>
+      <div class="section-title">队列与进度</div>
+      <div class="list">
+        <div class="item">今日待复习 <span class="tag">12</span></div>
+        <div class="item">PendingScore <span class="muted">2 处理</span></div>
+      </div>
+      <div class="progress"><span style="width:70%"></span></div>
+    </div>
+
+    <div class="card">
+      <span class="pill">B · Bold Contrast</span>
+      <div class="direction-name">高对比 + 深色基调</div>
+      <p class="muted">暗背景下的亮色 CTA，适合夜间复习；文字对比强。</p>
+      <div class="wave" style="background: linear-gradient(135deg, rgba(47,128,237,0.2), rgba(240,68,56,0.22));"></div>
+      <div class="row">
+        <button class="btn primary">开始录音</button>
+        <button class="btn ghost">我不会</button>
+        <button class="btn ghost">已学会</button>
+      </div>
+      <div class="section-title">Diff 高亮示例</div>
+      <div class="item" style="background: rgba(240,68,56,0.08);">漏读：...<span class="tag">红</span></div>
+      <div class="item" style="background: rgba(18,183,106,0.08);">正确：...<span class="tag" style="background: rgba(18,183,106,0.12); color:#0f9b62;">绿</span></div>
+    </div>
+
+    <div class="card">
+      <span class="pill">C · Card & Metric</span>
+      <div class="direction-name">指标驱动 + Streak</div>
+      <p class="muted">突出连胜火焰与纠错闭环率，激励继续复习。</p>
+      <div class="row">
+        <div class="item" style="flex:1;">Streak <span class="tag" style="background:#fff3d9; color:#b35c00;">7 天</span></div>
+        <div class="item" style="flex:1;">纠错闭环率 <span class="tag" style="background:rgba(18,183,106,0.12); color:#0f9b62;">42%</span></div>
+      </div>
+      <div class="wave" style="background: linear-gradient(135deg, rgba(255,184,0,0.18), rgba(47,128,237,0.18));"></div>
+      <div class="row">
+        <button class="btn primary">开始录音</button>
+        <button class="btn secondary">我不会</button>
+      </div>
+      <div class="section-title">待复习列表</div>
+      <div class="list">
+        <div class="item">卡片 #23 <span class="muted">AI 判分待处理</span></div>
+        <div class="item">卡片 #24 <span class="muted">重录推荐</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="pill">D · Split Focus</span>
+      <div class="direction-name">左右分栏：问题 + 波形</div>
+      <p class="muted">适合平板/桌面：左列题目与 Diff，右列录音与队列。</p>
+      <div class="row" style="gap:12px;">
+        <div style="flex:1; background:#f9fafb; border-radius:var(--radius-sm); padding:12px;">
+          <div class="section-title">题目</div>
+          <p class="muted">“请背诵……”</p>
+          <div class="item" style="background: rgba(240,68,56,0.06);">漏读标注</div>
+          <div class="item" style="background: rgba(18,183,106,0.08);">正确标注</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+          <div class="wave"></div>
+          <div class="row">
+            <button class="btn primary">开始录音</button>
+            <button class="btn ghost">结束/提交</button>
+          </div>
+          <div class="item">PendingScore <span class="muted">1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="pill">E · Minimal Flow</span>
+      <div class="direction-name">极简线框 + 强焦点</div>
+      <p class="muted">最少色彩干扰，只凸显 CTA 与波形，降低认知负荷。</p>
+      <div class="wave" style="background: linear-gradient(135deg, rgba(47,128,237,0.12), rgba(47,128,237,0.05));"></div>
+      <div class="row">
+        <button class="btn primary">开始录音</button>
+        <button class="btn ghost">结束</button>
+      </div>
+      <div class="section-title">状态提示</div>
+      <div class="item" style="background:#eef2ff; color:#1d4ed8;">低置信度，建议重录</div>
+      <div class="item" style="background:#ecfdf3; color:#027a48;">通过，已写入 SRS</div>
+    </div>
+
+    <div class{"card"}>
+      <span class="pill">F · Action Dense</span>
+      <div class="direction-name">高密度操作台</div>
+      <p class="muted">适合重度用户：键盘提示、快捷键提示、批量操作入口。</p>
+      <div class="row">
+        <div class="item" style="flex:1;">快捷键 <span class="muted">Space 开始/结束</span></div>
+        <div class="item" style="flex:1;">Ctrl+Enter 提交</div>
+      </div>
+      <div class="wave" style="background: linear-gradient(135deg, rgba(18,183,106,0.18), rgba(47,128,237,0.14));"></div>
+      <div class="row">
+        <button class="btn primary">开始录音</button>
+        <button class="btn secondary">批量“我不会”</button>
+        <button class="btn ghost">已学会</button>
+      </div>
+      <div class="section-title">队列管理</div>
+      <div class="list">
+        <div class="item">今日待复习 18 <span class="muted">批量操作</span></div>
+        <div class="item">待学习 9 <span class="muted">回流</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
